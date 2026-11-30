@@ -31,20 +31,20 @@ const ArticleList = () => {
 								] ?? article.category;
 							return (
 								<li key={article.id} className="py-2">
-									<div className="flex flex-wrap items-baseline gap-x-3">
-										<Link
-											to={`/articles/${article.id}`}
-											className="font-medium hover:text-accent"
-										>
-											{content.title}
-										</Link>
-										<span className="text-sm text-foreground/60">
-											{article.publishedAt} ・ {categoryLabel}
-										</span>
-									</div>
-									<p className="text-sm text-foreground/80">
-										{content.excerpt}
-									</p>
+									<Link
+										to={`/articles/${article.id}`}
+										className="block hover:text-accent"
+									>
+										<div className="flex flex-wrap items-baseline gap-x-3">
+											<span className="font-medium">{content.title}</span>
+											<span className="text-sm text-foreground/60">
+												{article.publishedAt} ・ {categoryLabel}
+											</span>
+										</div>
+										<p className="text-sm text-foreground/80">
+											{content.excerpt}
+										</p>
+									</Link>
 								</li>
 							);
 						})}
