@@ -7,48 +7,16 @@ import type { Locale } from "../types";
 const ArticleList = () => {
 	const intl = useIntl();
 	const locale = intl.locale as Locale;
-	const [searchParams, setSearchParams] = useSearchParams();
+	const [searchParams] = useSearchParams();
 	const selectedCategory = searchParams.get("category");
 
 	const filteredArticles = selectedCategory
 		? articles.filter((article) => article.category === selectedCategory)
 		: articles;
 
-	const handleSelectCategory = (slug: string | null) => {
-		setSearchParams(slug ? { category: slug } : {});
-	};
-
 	return (
 		<div className="px-4 py-8">
-			<div className="mx-auto mb-6 flex max-w-4xl flex-wrap gap-2">
-				<button
-					type="button"
-					onClick={() => handleSelectCategory(null)}
-					className={`rounded-full px-3 py-1 text-sm ${
-						selectedCategory === null
-							? "bg-accent text-white"
-							: "bg-foreground/10"
-					}`}
-				>
-					{intl.formatMessage({ id: "article.all" })}
-				</button>
-				{categories.map((category) => (
-					<button
-						type="button"
-						key={category.slug}
-						onClick={() => handleSelectCategory(category.slug)}
-						className={`rounded-full px-3 py-1 text-sm ${
-							selectedCategory === category.slug
-								? "bg-accent text-white"
-								: "bg-foreground/10"
-						}`}
-					>
-						{category.label[locale]}
-					</button>
-				))}
-			</div>
-
-			<div className="mx-auto max-w-2xl">
+			<div className="mx-auto max-w-4xl">
 				{filteredArticles.length === 0 ? (
 					<p className="text-foreground/60">
 						{intl.formatMessage({ id: "article.empty" })}
@@ -63,14 +31,16 @@ const ArticleList = () => {
 								] ?? article.category;
 							return (
 								<li key={article.id} className="py-2">
-									<Link
-										to={`/articles/${article.id}`}
-										className="font-medium hover:text-accent"
-									>
-										{content.title}
-									</Link>
-									<div className="text-sm text-foreground/60">
-										{article.publishedAt} ・ {categoryLabel}
+									<div className="flex flex-wrap items-baseline gap-x-3">
+										<Link
+											to={`/articles/${article.id}`}
+											className="font-medium hover:text-accent"
+										>
+											{content.title}
+										</Link>
+										<span className="text-sm text-foreground/60">
+											{article.publishedAt} ・ {categoryLabel}
+										</span>
 									</div>
 									<p className="text-sm text-foreground/80">
 										{content.excerpt}

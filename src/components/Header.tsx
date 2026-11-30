@@ -1,27 +1,45 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
+import { useIntl } from "react-intl";
 import { useLocaleContext } from "../i18n";
 import type { Locale } from "../i18n";
 import { ENABLE_MULTILINGUAL, LOCALES } from "../constants";
+import { categories } from "../categories";
+import { articles } from "../articles";
 import SiteName from "./SiteName";
 
 const DARK_MODE_KEY = "cast-pub:dark-mode";
 
 const Header = () => {
+	const intl = useIntl();
 	const { locale, setLocale } = useLocaleContext();
 	const [isDark, setIsDark] = useState(() =>
 		document.documentElement.classList.contains("dark"),
 	);
+	const location = useLocation();
+	const [searchParams] = useSearchParams();
 
 	useEffect(() => {
 		document.documentElement.classList.toggle("dark", isDark);
 		localStorage.setItem(DARK_MODE_KEY, String(isDark));
 	}, [isDark]);
 
+	// undefined = no active; null = "All" active; string = that category active
+	let activeCategory: string | null | undefined;
+	if (location.pathname === "/") {
+		activeCategory = searchParams.get("category");
+	} else {
+		const match = location.pathname.match(/^\/articles\/([^/]+)/);
+		if (match) {
+			const article = articles.find((a) => a.id === match[1]);
+			activeCategory = article?.category;
+		}
+	}
+
 	return (
-		<header className="px-4 py-6">
-			<div className="mx-auto flex max-w-4xl items-center justify-between">
+		<header className="px-4 pt-6">
+			<div className="mx-auto flex max-w-4xl items-center justify-between pb-4">
 				<SiteName />
 				<div className="flex items-center gap-4">
 					<Link
@@ -52,6 +70,31 @@ const Header = () => {
 						{isDark ? <Moon size={18} /> : <Sun size={18} />}
 					</button>
 				</div>
+			</div>
+			<div className="mx-auto flex max-w-4xl flex-wrap gap-2 border-t border-foreground/10 py-4">
+				<Link
+					to="/"
+					className={`rounded-full px-3 py-1 text-sm ${
+						activeCategory === null
+							? "bg-accent text-white"
+							: "bg-foreground/10"
+					}`}
+				>
+					{intl.formatMessage({ id: "article.all" })}
+				</Link>
+				{categories.map((category) => (
+					<Link
+						key={category.slug}
+						to={`/?category=${category.slug}`}
+						className={`rounded-full px-3 py-1 text-sm ${
+							activeCategory === category.slug
+								? "bg-accent text-white"
+								: "bg-foreground/10"
+						}`}
+					>
+						{category.label[locale]}
+					</Link>
+				))}
 			</div>
 		</header>
 	);

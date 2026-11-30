@@ -35,8 +35,8 @@ const ArticleDetail = () => {
 				<span className="text-sm text-foreground/60">
 					{article.publishedAt} ・ {categoryLabel}
 				</span>
-				{ENABLE_MULTILINGUAL && (
-					displayLocale === LOCALE_JA ? (
+				{ENABLE_MULTILINGUAL &&
+					(displayLocale === LOCALE_JA ? (
 						<Link
 							to={`/articles/${article.id}/${LOCALE_EN}`}
 							className="ml-auto text-sm hover:text-accent"
@@ -50,13 +50,14 @@ const ArticleDetail = () => {
 						>
 							{intl.formatMessage({ id: "article.readInJapanese" })}
 						</Link>
-					)
-				)}
+					))}
 			</div>
 
 			<div className="mt-6 space-y-4">
 				{content.body.split("\n\n").map((paragraph) => (
-					<p key={paragraph} className="text-lg">{paragraph}</p>
+					<p key={paragraph} className="text-lg">
+						{paragraph}
+					</p>
 				))}
 			</div>
 		</div>
