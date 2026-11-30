@@ -3,7 +3,7 @@ import type { Locale } from "./types";
 // Also update <title> in index.html when changing this
 export const SITE_NAME = "cast-pub";
 
-export const ENABLE_MULTILINGUAL = false;
+export const ENABLE_MULTILINGUAL = true;
 
 export const LOCALE_JA: Locale = "ja";
 export const LOCALE_EN: Locale = "en";

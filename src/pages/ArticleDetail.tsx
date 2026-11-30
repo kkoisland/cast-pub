@@ -15,7 +15,7 @@ const ArticleDetail = () => {
 
 	if (!article) {
 		return (
-			<div className="mx-auto max-w-2xl px-4 py-8">
+			<div className="mx-auto max-w-4xl px-4 py-8">
 				<p className="text-foreground/60">
 					{intl.formatMessage({ id: "article.notFound" })}
 				</p>
@@ -29,7 +29,7 @@ const ArticleDetail = () => {
 		article.category;
 
 	return (
-		<div className="mx-auto max-w-2xl px-4 py-8">
+		<div className="mx-auto max-w-4xl px-4 py-8">
 			<h1 className="text-xl font-medium">{content.title}</h1>
 			<div className="mt-1 text-sm text-foreground/60">
 				{article.publishedAt} ・ {categoryLabel}
@@ -57,7 +57,7 @@ const ArticleDetail = () => {
 
 			<div className="mt-6 space-y-4">
 				{content.body.split("\n\n").map((paragraph) => (
-					<p key={paragraph}>{paragraph}</p>
+					<p key={paragraph} className="text-lg">{paragraph}</p>
 				))}
 			</div>
 		</div>
