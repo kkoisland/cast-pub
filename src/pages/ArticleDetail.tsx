@@ -56,7 +56,11 @@ const ArticleDetail = () => {
 			<div className="mt-6 space-y-4">
 				{content.body.split("\n\n").map((paragraph) => (
 					<p key={paragraph} className="text-lg">
-						{paragraph}
+						{paragraph
+							.split(/\*\*(.+?)\*\*/g)
+							.map((part, i) =>
+								i % 2 === 1 ? <strong key={part}>{part}</strong> : part,
+							)}
 					</p>
 				))}
 			</div>
