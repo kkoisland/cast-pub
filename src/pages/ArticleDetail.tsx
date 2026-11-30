@@ -30,30 +30,29 @@ const ArticleDetail = () => {
 
 	return (
 		<div className="mx-auto max-w-4xl px-4 py-8">
-			<h1 className="text-xl font-medium">{content.title}</h1>
-			<div className="mt-1 text-sm text-foreground/60">
-				{article.publishedAt} ・ {categoryLabel}
-			</div>
-
-			{ENABLE_MULTILINGUAL && (
-				<div className="mt-2">
-					{displayLocale === LOCALE_JA ? (
+			<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+				<h1 className="text-2xl font-medium">{content.title}</h1>
+				<span className="text-sm text-foreground/60">
+					{article.publishedAt} ・ {categoryLabel}
+				</span>
+				{ENABLE_MULTILINGUAL && (
+					displayLocale === LOCALE_JA ? (
 						<Link
 							to={`/articles/${article.id}/${LOCALE_EN}`}
-							className="text-sm hover:text-accent"
+							className="ml-auto text-sm hover:text-accent"
 						>
 							{intl.formatMessage({ id: "article.readInEnglish" })}
 						</Link>
 					) : (
 						<Link
 							to={`/articles/${article.id}/${LOCALE_JA}`}
-							className="text-sm hover:text-accent"
+							className="ml-auto text-sm hover:text-accent"
 						>
 							{intl.formatMessage({ id: "article.readInJapanese" })}
 						</Link>
-					)}
-				</div>
-			)}
+					)
+				)}
+			</div>
 
 			<div className="mt-6 space-y-4">
 				{content.body.split("\n\n").map((paragraph) => (
