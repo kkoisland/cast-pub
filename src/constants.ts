@@ -1,7 +1,7 @@
 import type { Locale } from "./types";
 
 // Also update <title> in index.html when changing this
-export const SITE_NAME = "cast-pub";
+export const SITE_NAME = "Tech Tidbits";
 
 export const ENABLE_MULTILINGUAL = true;
 

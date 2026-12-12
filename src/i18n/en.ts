@@ -1,4 +1,6 @@
 const messages = {
+	"site.name": "Tech Tidbits",
+	"site.tagline": "Technology and AI, made simple",
 	"nav.home": "Home",
 	"nav.about": "About",
 	"article.all": "All",

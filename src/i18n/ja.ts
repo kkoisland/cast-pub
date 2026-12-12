@@ -1,4 +1,6 @@
 const messages = {
+	"site.name": "Tech Tidbits | テック・タイドビッツ",
+	"site.tagline": "技術とAIをわかりやすく",
 	"nav.home": "ホーム",
 	"nav.about": "このブログについて",
 	"article.all": "すべて",
