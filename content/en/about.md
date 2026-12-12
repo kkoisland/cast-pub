@@ -2,7 +2,7 @@
 published: false
 ---
 
-The reason I started this blog is that I often found I could not explain a new technology or concept clearly, even when I thought I understood it. So I decided to write out what I understood. If I write it down and keep it, I can look back on it later. Then I thought, why not make it a blog? That's how this blog started.
+I often found I could not explain a new technology or concept clearly, even when I thought I understood it, so I decided to write out what I understood. If I write it down and keep it, I can look back on it later. Then I thought, why not make it a blog? That's how this blog started.
 
 The reader I have in mind is the person I was before I became an engineer.
 
