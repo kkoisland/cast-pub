@@ -34,6 +34,7 @@ export const articles: Article[] = Object.entries(jaFiles)
 		return { fm: meta as unknown as ArticleFrontmatter, body, enBody, enTitle };
 	})
 	.filter(({ fm }) => fm.published)
+	.sort((a, b) => b.fm.publishedAt.localeCompare(a.fm.publishedAt))
 	.map(({ fm, body, enBody, enTitle }) => ({
 		id: fm.id,
 		category: fm.category,
