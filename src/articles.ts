@@ -1,5 +1,7 @@
 import type { Article, ArticleFrontmatter } from "./types";
 import { parseFrontmatter } from "./utils/frontmatter";
+import jaAboutRaw from "/content/ja/about.md?raw";
+import enAboutRaw from "/content/en/about.md?raw";
 
 const jaFiles = import.meta.glob<string>("/content/ja/*.md", {
 	query: "?raw",
@@ -21,8 +23,31 @@ function toExcerpt(body: string): string {
 		.concat("…");
 }
 
+const { meta: jaAboutMeta, body: jaAboutBody } = parseFrontmatter(jaAboutRaw);
+const { meta: enAboutMeta, body: enAboutBody } = parseFrontmatter(enAboutRaw);
+
+export const aboutArticle: Article = {
+	id: "about",
+	translations: {
+		ja: {
+			title: (jaAboutMeta as unknown as { title: string }).title,
+			excerpt: "",
+			body: jaAboutBody,
+		},
+		en: {
+			title: (enAboutMeta as unknown as { title: string }).title,
+			excerpt: "",
+			body: enAboutBody,
+		},
+	},
+};
+
 export const articles: Article[] = Object.entries(jaFiles)
-	.filter(([path]) => !path.split("/").pop()?.startsWith("_"))
+	.filter(
+		([path]) =>
+			!path.split("/").pop()?.startsWith("_") &&
+			path.split("/").pop() !== "about.md",
+	)
 	.map(([path, raw]) => {
 		const { meta, body } = parseFrontmatter(raw);
 		const filename = path.split("/").pop() ?? "";

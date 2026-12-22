@@ -43,7 +43,7 @@ const Header = () => {
 				<SiteName />
 				<div className="flex items-center gap-4">
 					<Link
-						to="/about"
+						to="/articles/about"
 						className="text-sm text-foreground/60 hover:text-foreground"
 					>
 						About

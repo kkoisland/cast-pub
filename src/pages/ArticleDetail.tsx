@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 import { Link, useParams } from "react-router-dom";
 import { categories } from "../categories";
-import { articles } from "../articles";
+import { aboutArticle, articles } from "../articles";
 import { ENABLE_MULTILINGUAL, LOCALE_EN, LOCALE_JA } from "../constants";
 import type { Locale } from "../types";
 
@@ -11,7 +11,7 @@ const ArticleDetail = () => {
 	const displayLocale: Locale =
 		lang === LOCALE_JA || lang === LOCALE_EN ? lang : (intl.locale as Locale);
 
-	const article = articles.find((a) => a.id === id);
+	const article = [...articles, aboutArticle].find((a) => a.id === id);
 
 	if (!article) {
 		return (
@@ -32,9 +32,11 @@ const ArticleDetail = () => {
 		<div className="mx-auto max-w-4xl px-4 py-8">
 			<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 				<h1 className="text-2xl font-medium">{content.title}</h1>
-				<span className="text-sm text-foreground/60">
-					{article.publishedAt} ・ {categoryLabel}
-				</span>
+				{article.publishedAt && (
+					<span className="text-sm text-foreground/60">
+						{article.publishedAt} ・ {categoryLabel}
+					</span>
+				)}
 				{ENABLE_MULTILINGUAL &&
 					(displayLocale === LOCALE_JA ? (
 						<Link
