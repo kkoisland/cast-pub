@@ -80,21 +80,27 @@ const Header = () => {
 							: "bg-foreground/10"
 					}`}
 				>
-					{intl.formatMessage({ id: "article.all" })}
+					{intl.formatMessage({ id: "article.all" })}（{articles.length}）
 				</Link>
-				{categories.map((category) => (
-					<Link
-						key={category.slug}
-						to={`/?category=${category.slug}`}
-						className={`rounded-full px-3 py-1 text-sm ${
-							activeCategory === category.slug
-								? "bg-accent text-white"
-								: "bg-foreground/10"
-						}`}
-					>
-						{category.label[locale]}
-					</Link>
-				))}
+				{categories
+					.map((category) => ({
+						...category,
+						count: articles.filter((a) => a.category === category.slug).length,
+					}))
+					.filter(({ count }) => count > 0)
+					.map(({ slug, label, count }) => (
+						<Link
+							key={slug}
+							to={`/?category=${slug}`}
+							className={`rounded-full px-3 py-1 text-sm ${
+								activeCategory === slug
+									? "bg-accent text-white"
+									: "bg-foreground/10"
+							}`}
+						>
+							{label[locale]}（{count}）
+						</Link>
+					))}
 			</div>
 		</header>
 	);

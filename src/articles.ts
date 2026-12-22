@@ -17,7 +17,8 @@ function toExcerpt(body: string): string {
 	return body
 		.replace(/^#+\s.*/gm, "")
 		.trim()
-		.slice(0, 100);
+		.slice(0, 125)
+		.concat("…");
 }
 
 export const articles: Article[] = Object.entries(jaFiles)
