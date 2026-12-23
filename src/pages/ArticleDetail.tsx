@@ -4,6 +4,7 @@ import { categories } from "../categories";
 import { aboutArticle, articles } from "../articles";
 import { ENABLE_MULTILINGUAL, LOCALE_EN, LOCALE_JA } from "../constants";
 import type { Locale } from "../types";
+import ArticleBody from "../components/ArticleBody";
 
 const ArticleDetail = () => {
 	const intl = useIntl();
@@ -55,17 +56,7 @@ const ArticleDetail = () => {
 					))}
 			</div>
 
-			<div className="mt-6 space-y-4">
-				{content.body.split("\n\n").map((paragraph) => (
-					<p key={paragraph} className="text-lg">
-						{paragraph
-							.split(/\*\*(.+?)\*\*/g)
-							.map((part, i) =>
-								i % 2 === 1 ? <strong key={part}>{part}</strong> : part,
-							)}
-					</p>
-				))}
-			</div>
+			<ArticleBody body={content.body} />
 		</div>
 	);
 };
