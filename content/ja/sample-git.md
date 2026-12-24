@@ -3,7 +3,7 @@ id: what-is-git
 title: Gitとは何か
 publishedAt: 2026-06-22
 category: frontend
-published: true
+published: false
 ---
 Gitは「バージョン管理システム」と呼ばれるツールで、ファイルの変更履歴を記録していくものです。料理のレシピを少しずつ改良していく過程を、すべてメモに残しておくイメージに近いです。
 
