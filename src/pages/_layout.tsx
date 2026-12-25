@@ -1,5 +1,6 @@
 import "../index.css";
 import type { ReactNode } from "react";
+import HtmlLang from "../components/HtmlLang";
 import WakuFooter from "../components/WakuFooter";
 import WakuHeader from "../components/WakuHeader";
 
@@ -14,6 +15,7 @@ const Layout = ({ children }: Props) => (
 		{/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted inline script */}
 		<script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
 		<div className="min-h-screen bg-background text-foreground">
+			<HtmlLang />
 			<WakuHeader />
 			{children}
 			<WakuFooter />

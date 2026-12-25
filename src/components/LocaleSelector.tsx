@@ -6,16 +6,17 @@ const LocaleSelector = () => {
 	const [locale, setLocale] = useState<"ja" | "en">("ja");
 
 	useEffect(() => {
-		const match = window.location.pathname.match(/^\/(ja|en)\//);
+		const match = window.location.pathname.match(/^\/(ja|en)/);
 		if (match) setLocale(match[1] as "ja" | "en");
 	}, []);
 
 	const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
 		const next = e.target.value as "ja" | "en";
 		const path = window.location.pathname;
-		const match = path.match(/^\/(ja|en)\//);
-		if (match) {
+		if (path.match(/^\/(ja|en)\//)) {
 			window.location.href = path.replace(/^\/(ja|en)\//, `/${next}/`);
+		} else {
+			window.location.href = `/${next}/`;
 		}
 	};
 
