@@ -15,9 +15,7 @@ type ArticleFile = {
 function readArticleFiles(lang: string): ArticleFile[] {
 	const dir = join(contentDir, lang);
 	return readdirSync(dir)
-		.filter(
-			(f) => f.endsWith(".md") && !f.startsWith("_") && f !== "about.md",
-		)
+		.filter((f) => f.endsWith(".md") && !f.startsWith("_") && f !== "about.md")
 		.map((filename) => {
 			const raw = readFileSync(join(dir, filename), "utf-8");
 			const { data, content } = matter(raw);
@@ -28,7 +26,11 @@ function readArticleFiles(lang: string): ArticleFile[] {
 			if (fm.updatedAt instanceof Date) {
 				fm.updatedAt = fm.updatedAt.toISOString().slice(0, 10);
 			}
-			return { filename, fm: fm as unknown as ArticleFrontmatter, body: content.trim() };
+			return {
+				filename,
+				fm: fm as unknown as ArticleFrontmatter,
+				body: content.trim(),
+			};
 		});
 }
 

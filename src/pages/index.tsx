@@ -6,12 +6,19 @@ export const getConfig = async () => ({ render: "static" as const });
 
 const IndexPage = async () => {
 	const articles = getPublishedArticles();
-	const categoryList = categories.map((c) => ({ slug: c.slug, label: c.label.ja }));
+	const categoryList = categories.map((c) => ({
+		slug: c.slug,
+		label: c.label.ja,
+	}));
 
 	return (
 		<div className="px-4 py-8">
 			<div className="mx-auto max-w-4xl">
-				<CategoryFilter articles={articles} categories={categoryList} lang="ja" />
+				<CategoryFilter
+					articles={articles}
+					categories={categoryList}
+					lang="ja"
+				/>
 			</div>
 		</div>
 	);

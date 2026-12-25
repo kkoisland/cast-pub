@@ -48,8 +48,11 @@ const ArticlePage = async ({ params: { lang, slug } }: Props) => {
 						{lang === "ja" ? "English で読む" : "日本語で読む"}
 					</a>
 				</div>
-				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output */}
-				<div className="article-body mt-6" dangerouslySetInnerHTML={{ __html: article.html }} />
+				<div
+					className="article-body mt-6"
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output
+					dangerouslySetInnerHTML={{ __html: article.html }}
+				/>
 			</div>
 		</>
 	);
