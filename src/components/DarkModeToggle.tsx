@@ -20,7 +20,10 @@ const DarkModeToggle = () => {
 	const toggle = () => {
 		const next = !isDark;
 		setIsDark(next);
-		document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+		document.documentElement.setAttribute(
+			"data-theme",
+			next ? "dark" : "light",
+		);
 		localStorage.setItem(STORAGE_KEY, String(next));
 	};
 
