@@ -41,10 +41,34 @@ export function getPublishedSlugs(): string[] {
 		.map((f) => f.fm.id);
 }
 
+function readAboutFile(lang: string): ArticleFile | null {
+	try {
+		const raw = readFileSync(join(contentDir, lang, "about.md"), "utf-8");
+		const { data, content } = matter(raw);
+		const fm = data as Record<string, unknown>;
+		return {
+			filename: "about.md",
+			fm: fm as unknown as ArticleFrontmatter,
+			body: content.trim(),
+		};
+	} catch {
+		return null;
+	}
+}
+
 export function getArticle(
 	slug: string,
 	lang: Locale,
 ): { fm: ArticleFrontmatter; html: string } | null {
+	if (slug === "about") {
+		const file = readAboutFile(lang) ?? readAboutFile("ja");
+		if (!file) return null;
+		return {
+			fm: { ...file.fm, id: "about" },
+			html: String(marked.parse(file.body)),
+		};
+	}
+
 	const jaFiles = readArticleFiles("ja");
 	const jaFile = jaFiles.find((f) => f.fm.id === slug);
 	if (!jaFile) return null;
@@ -63,15 +87,12 @@ export function getArticle(
 		);
 		const { data, content } = matter(enRaw);
 		const rawFm = data as Record<string, unknown>;
-		if (rawFm.publishedAt instanceof Date) {
-			rawFm.publishedAt = rawFm.publishedAt.toISOString().slice(0, 10);
-		}
 		if (rawFm.updatedAt instanceof Date) {
 			rawFm.updatedAt = rawFm.updatedAt.toISOString().slice(0, 10);
 		}
 		const fm = rawFm as unknown as ArticleFrontmatter;
 		return {
-			fm: { ...fm, id: slug },
+			fm: { ...fm, id: slug, publishedAt: jaFile.fm.publishedAt },
 			html: String(marked.parse(content.trim())),
 		};
 	} catch {
@@ -83,14 +104,43 @@ export function getArticle(
 }
 
 export function getPublishedArticles() {
-	return readArticleFiles("ja")
+	return getPublishedArticlesLocalized("ja");
+}
+
+export function getPublishedArticlesLocalized(lang: Locale) {
+	const jaFiles = readArticleFiles("ja")
 		.filter((f) => f.fm.published && f.fm.id)
-		.sort((a, b) => b.fm.publishedAt.localeCompare(a.fm.publishedAt))
-		.map((f) => ({
+		.sort((a, b) => b.fm.publishedAt.localeCompare(a.fm.publishedAt));
+
+	if (lang === "ja") {
+		return jaFiles.map((f) => ({
 			slug: f.fm.id,
 			title: f.fm.title,
 			publishedAt: String(f.fm.publishedAt),
 			category: f.fm.category,
 			excerpt: `${f.body.slice(0, 125)}…`,
 		}));
+	}
+
+	return jaFiles.map((f) => {
+		try {
+			const enRaw = readFileSync(join(contentDir, "en", f.filename), "utf-8");
+			const { data, content } = matter(enRaw);
+			return {
+				slug: f.fm.id,
+				title: (data.title as string) || f.fm.title,
+				publishedAt: String(f.fm.publishedAt),
+				category: f.fm.category,
+				excerpt: `${content.trim().slice(0, 125)}…`,
+			};
+		} catch {
+			return {
+				slug: f.fm.id,
+				title: f.fm.title,
+				publishedAt: String(f.fm.publishedAt),
+				category: f.fm.category,
+				excerpt: `${f.body.slice(0, 125)}…`,
+			};
+		}
+	});
 }

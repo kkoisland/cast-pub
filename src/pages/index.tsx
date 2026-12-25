@@ -12,15 +12,22 @@ const IndexPage = async () => {
 	}));
 
 	return (
-		<div className="px-4 py-8">
-			<div className="mx-auto max-w-4xl">
-				<CategoryFilter
-					articles={articles}
-					categories={categoryList}
-					lang="ja"
-				/>
+		<>
+			<head>
+				<title>Tech Tidbits | テック・タイドビッツ</title>
+				<link rel="alternate" hrefLang="ja" href="/" />
+				<link rel="alternate" hrefLang="en" href="/en/" />
+			</head>
+			<div className="px-4 py-8">
+				<div className="mx-auto max-w-4xl">
+					<CategoryFilter
+						articles={articles}
+						categories={categoryList}
+						lang="ja"
+					/>
+				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

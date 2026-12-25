@@ -3,7 +3,7 @@ import { getArticle, getPublishedSlugs } from "../../../lib/articles";
 import type { Locale } from "../../../types";
 
 export const getConfig = async () => {
-	const slugs = getPublishedSlugs();
+	const slugs = [...getPublishedSlugs(), "about"];
 	return {
 		render: "static" as const,
 		// each inner array: [lang, slug] — values for each dynamic segment in order
