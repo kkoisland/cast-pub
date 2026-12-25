@@ -1,5 +1,6 @@
 import { categories } from "../../categories";
 import CategoryFilter from "../../components/CategoryFilter";
+import PageWrapper from "../../components/PageWrapper";
 import { getPublishedArticlesLocalized } from "../../lib/articles";
 import type { Locale } from "../../types";
 
@@ -13,10 +14,11 @@ type Props = {
 };
 
 const LangIndexPage = async ({ params: { lang } }: Props) => {
-	const articles = getPublishedArticlesLocalized(lang as Locale);
+	const locale = lang as Locale;
+	const articles = getPublishedArticlesLocalized(locale);
 	const categoryList = categories.map((c) => ({
 		slug: c.slug,
-		label: c.label[lang as Locale],
+		label: c.label[locale],
 	}));
 
 	return (
@@ -26,15 +28,17 @@ const LangIndexPage = async ({ params: { lang } }: Props) => {
 				<link rel="alternate" hrefLang="ja" href="/ja/" />
 				<link rel="alternate" hrefLang="en" href="/en/" />
 			</head>
-			<div className="px-4 py-8">
-				<div className="mx-auto max-w-4xl">
-					<CategoryFilter
-						articles={articles}
-						categories={categoryList}
-						lang={lang}
-					/>
+			<PageWrapper lang={locale}>
+				<div className="px-4 py-8">
+					<div className="mx-auto max-w-4xl">
+						<CategoryFilter
+							articles={articles}
+							categories={categoryList}
+							lang={lang}
+						/>
+					</div>
 				</div>
-			</div>
+			</PageWrapper>
 		</>
 	);
 };

@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import type { Locale } from "../types";
 
-const LocaleSelector = () => {
-	const [locale, setLocale] = useState<"ja" | "en">("ja");
+type Props = {
+	lang: Locale;
+};
 
-	useEffect(() => {
-		const match = window.location.pathname.match(/^\/(ja|en)/);
-		if (match) setLocale(match[1] as "ja" | "en");
-	}, []);
+const LocaleSelector = ({ lang }: Props) => {
+	const [locale, setLocale] = useState<Locale>(lang);
 
 	const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-		const next = e.target.value as "ja" | "en";
+		const next = e.target.value as Locale;
+		setLocale(next);
 		const path = window.location.pathname;
 		if (path.match(/^\/(ja|en)\//)) {
 			window.location.href = path.replace(/^\/(ja|en)\//, `/${next}/`);

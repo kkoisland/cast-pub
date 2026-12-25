@@ -1,4 +1,5 @@
 import { categories } from "../../../categories";
+import PageWrapper from "../../../components/PageWrapper";
 import { getArticle, getPublishedSlugs } from "../../../lib/articles";
 import type { Locale } from "../../../types";
 
@@ -18,13 +19,13 @@ type Props = {
 };
 
 const ArticlePage = async ({ params: { lang, slug } }: Props) => {
-	const article = getArticle(slug, lang as Locale);
+	const locale = lang as Locale;
+	const article = getArticle(slug, locale);
 	if (!article) return <p>Not found</p>;
 
 	const categoryLabel =
-		categories.find((c) => c.slug === article.fm.category)?.label[
-			lang as Locale
-		] ?? article.fm.category;
+		categories.find((c) => c.slug === article.fm.category)?.label[locale] ??
+		article.fm.category;
 
 	return (
 		<>
@@ -33,27 +34,29 @@ const ArticlePage = async ({ params: { lang, slug } }: Props) => {
 				<link rel="alternate" hrefLang="ja" href={`/ja/articles/${slug}`} />
 				<link rel="alternate" hrefLang="en" href={`/en/articles/${slug}`} />
 			</head>
-			<div className="mx-auto max-w-4xl px-4 py-8">
-				<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-					<h1 className="text-2xl font-medium">{article.fm.title}</h1>
-					{article.fm.publishedAt && (
-						<span className="text-sm text-foreground/60">
-							{article.fm.publishedAt} ・ {categoryLabel}
-						</span>
-					)}
-					<a
-						href={`/${lang === "ja" ? "en" : "ja"}/articles/${slug}`}
-						className="ml-auto text-sm hover:text-accent"
-					>
-						{lang === "ja" ? "English で読む" : "日本語で読む"}
-					</a>
+			<PageWrapper lang={locale}>
+				<div className="mx-auto max-w-4xl px-4 py-8">
+					<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+						<h1 className="text-2xl font-medium">{article.fm.title}</h1>
+						{article.fm.publishedAt && (
+							<span className="text-sm text-foreground/60">
+								{article.fm.publishedAt} ・ {categoryLabel}
+							</span>
+						)}
+						<a
+							href={`/${locale === "ja" ? "en" : "ja"}/articles/${slug}`}
+							className="ml-auto text-sm hover:text-accent"
+						>
+							{locale === "ja" ? "English で読む" : "日本語で読む"}
+						</a>
+					</div>
+					<div
+						className="article-body mt-6"
+						// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output
+						dangerouslySetInnerHTML={{ __html: article.html }}
+					/>
 				</div>
-				<div
-					className="article-body mt-6"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output
-					dangerouslySetInnerHTML={{ __html: article.html }}
-				/>
-			</div>
+			</PageWrapper>
 		</>
 	);
 };

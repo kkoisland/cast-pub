@@ -38,7 +38,7 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 						selected === null ? "bg-accent text-white" : "bg-foreground/10"
 					}`}
 				>
-					すべて（{articles.length}）
+					{lang === "en" ? "All" : "すべて"}（{articles.length}）
 				</button>
 				{categories.map(({ slug, label }) => {
 					const count = articles.filter((a) => a.category === slug).length;
