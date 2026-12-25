@@ -9,6 +9,10 @@ const initScript = `(function(){var s=localStorage.getItem("cast-pub:dark-mode")
 
 const Layout = ({ children }: Props) => (
 	<>
+		<head>
+			<link rel="icon" href="/favicon.ico" />
+			<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		</head>
 		{/* biome-ignore lint/security/noDangerouslySetInnerHtml: trusted inline script */}
 		<script dangerouslySetInnerHTML={{ __html: initScript }} />
 		<div className="min-h-screen bg-background text-foreground">{children}</div>
