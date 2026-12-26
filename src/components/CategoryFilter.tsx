@@ -35,7 +35,9 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 					type="button"
 					onClick={() => setSelected(null)}
 					className={`rounded-full px-3 py-1 text-sm ${
-						selected === null ? "bg-accent text-[var(--btn-active-text)]" : "bg-foreground/10"
+						selected === null
+							? "bg-accent text-[var(--btn-active-text)]"
+							: "bg-foreground/10"
 					}`}
 				>
 					{lang === "en" ? "All" : "すべて"}（{articles.length}）
@@ -49,7 +51,9 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 							type="button"
 							onClick={() => setSelected(slug)}
 							className={`rounded-full px-3 py-1 text-sm ${
-								selected === slug ? "bg-accent text-[var(--btn-active-text)]" : "bg-foreground/10"
+								selected === slug
+									? "bg-accent text-[var(--btn-active-text)]"
+									: "bg-foreground/10"
 							}`}
 						>
 							{label}（{count}）
