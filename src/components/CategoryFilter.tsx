@@ -35,7 +35,7 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 					type="button"
 					onClick={() => setSelected(null)}
 					className={`rounded-full px-3 py-1 text-sm ${
-						selected === null ? "bg-accent text-white" : "bg-foreground/10"
+						selected === null ? "bg-accent text-[var(--btn-active-text)]" : "bg-foreground/10"
 					}`}
 				>
 					{lang === "en" ? "All" : "すべて"}（{articles.length}）
@@ -49,7 +49,7 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 							type="button"
 							onClick={() => setSelected(slug)}
 							className={`rounded-full px-3 py-1 text-sm ${
-								selected === slug ? "bg-accent text-white" : "bg-foreground/10"
+								selected === slug ? "bg-accent text-[var(--btn-active-text)]" : "bg-foreground/10"
 							}`}
 						>
 							{label}（{count}）
@@ -59,18 +59,21 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 			</div>
 			<ul>
 				{filtered.map((article) => (
-					<li key={article.slug} className="py-2">
+					<li
+						key={article.slug}
+						className="border-t border-[var(--list-sep)] py-[22px] first:border-t-0 first:pt-0"
+					>
 						<a
 							href={`/${lang}/articles/${article.slug}`}
-							className="block hover:text-accent"
+							className="-mx-2 block rounded px-2 hover:bg-[var(--hover-bg)] focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 						>
-							<div className="flex flex-wrap items-baseline gap-x-3">
-								<span className="font-medium">{article.title}</span>
-								<span className="text-sm text-foreground/60">
-									{article.publishedAt}
-								</span>
-							</div>
-							<p className="text-sm text-foreground/80">{article.excerpt}</p>
+							<span className="block text-lg font-bold">{article.title}</span>
+							<span className="mt-1 block text-[13px] text-secondary">
+								{article.publishedAt}
+							</span>
+							<p className="mt-1 truncate text-[14px] text-foreground/80">
+								{article.excerpt}
+							</p>
 						</a>
 					</li>
 				))}

@@ -6,11 +6,17 @@ import type { PathsForPages, GetConfigResponse, SearchCodecsForPages } from 'wak
 // prettier-ignore
 import type { getConfig as File_LangArticlesSlug_getConfig } from './pages/[lang]/articles/[slug]';
 // prettier-ignore
+import type { getConfig as File_LangIndex_getConfig } from './pages/[lang]/index';
+// prettier-ignore
+import type { getConfig as File_ArticlesSlug_getConfig } from './pages/articles/[slug]';
+// prettier-ignore
 import type { getConfig as File_Index_getConfig } from './pages/index';
 
 // prettier-ignore
 type Page =
 | ({ path: '/[lang]/articles/[slug]' } & GetConfigResponse<typeof File_LangArticlesSlug_getConfig>)
+| ({ path: '/[lang]' } & GetConfigResponse<typeof File_LangIndex_getConfig>)
+| ({ path: '/articles/[slug]' } & GetConfigResponse<typeof File_ArticlesSlug_getConfig>)
 | ({ path: '/' } & GetConfigResponse<typeof File_Index_getConfig>);
 
 // prettier-ignore
