@@ -24,6 +24,7 @@
 		"react-dom": "^19.3.1",
 		"react-intl": "^10.1.13",
 		"react-router-dom": "^7.18.0",
+		"react-server-dom-webpack": "19.3.1",
 		"waku": "1.0.0-rc.7"
 	},
 	"devDependencies": {
