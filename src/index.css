@@ -1,31 +1,50 @@
 @import "tailwindcss";
 
 :root {
-	--background: #ffffff;
+	--background: #fdfbf7;
 	--foreground: #1f2937;
-	--accent: #4f46e5;
+	--secondary: #6b7280;
+	--accent: #c2410c;
 	--border: #d1d5db;
+	--separator: #d9dce1;
+	--list-sep: #e5e1d8;
+	--hover-bg: #f5f0e6;
+	--btn-active-text: #ffffff;
+	--article-text: #374151;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
 		--background: #0f172a;
 		--foreground: #e2e8f0;
-		--accent: #818cf8;
+		--secondary: #9ca3af;
+		--accent: #fb923c;
 		--border: #374151;
+		--separator: #374151;
+		--list-sep: #374151;
+		--hover-bg: #243044;
+		--btn-active-text: #1f2937;
+		--article-text: #b4bfcc;
 	}
 }
 
 [data-theme="dark"] {
 	--background: #0f172a;
 	--foreground: #e2e8f0;
-	--accent: #818cf8;
+	--secondary: #9ca3af;
+	--accent: #fb923c;
 	--border: #374151;
+	--separator: #374151;
+	--list-sep: #374151;
+	--hover-bg: #243044;
+	--btn-active-text: #1f2937;
+	--article-text: #b4bfcc;
 }
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
+	--color-secondary: var(--secondary);
 	--color-accent: var(--accent);
 }
 
@@ -37,15 +56,18 @@ body {
 
 .article-body {
 	p {
-		margin-bottom: 1rem;
+		margin-bottom: 28px;
 		font-size: 1.125rem;
-		line-height: 1.75;
+		line-height: 1.9;
+		color: var(--article-text);
 	}
 	h2 {
-		font-size: 1.25rem;
+		font-size: 1.375rem;
 		font-weight: 700;
-		margin-top: 2rem;
-		margin-bottom: 1rem;
+		margin-top: 60px;
+		margin-bottom: 18px;
+		padding-top: 40px;
+		border-top: 1px solid var(--separator);
 	}
 	h3 {
 		font-size: 1.125rem;
@@ -65,11 +87,10 @@ body {
 	}
 	li {
 		margin-bottom: 0.5rem;
+		color: var(--article-text);
 	}
 	a {
 		color: var(--accent);
-	}
-	a:hover {
 		text-decoration: underline;
 	}
 	hr {
@@ -80,4 +101,8 @@ body {
 	strong {
 		font-weight: 700;
 	}
+}
+
+.article-body--en p {
+	line-height: 1.7;
 }

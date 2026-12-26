@@ -30,7 +30,7 @@ const LangIndexPage = async ({ params: { lang } }: Props) => {
 			</head>
 			<PageWrapper lang={locale}>
 				<div className="px-4 py-8">
-					<div className="mx-auto max-w-4xl">
+					<div className="mx-auto max-w-[680px]">
 						<CategoryFilter
 							articles={articles}
 							categories={categoryList}
