@@ -35,28 +35,30 @@ const ArticlePage = async ({ params: { lang, slug } }: Props) => {
 				<link rel="alternate" hrefLang="en" href={`/en/articles/${slug}`} />
 			</head>
 			<PageWrapper lang={locale}>
-				<div className="mx-auto max-w-[680px] px-4 py-8">
-					<h1 className="text-[26px] font-bold leading-[1.4] sm:text-[32px]">
-						{article.fm.title}
-					</h1>
-					<div className="mt-3 flex items-center text-sm text-foreground/60">
-						{article.fm.publishedAt && (
-							<span>
-								{article.fm.publishedAt} ・ {categoryLabel}
-							</span>
-						)}
-						<a
-							href={`/${locale === "ja" ? "en" : "ja"}/articles/${slug}`}
-							className="ml-auto text-accent underline"
-						>
-							{locale === "ja" ? "English で読む" : "日本語で読む"}
-						</a>
+				<div className="px-4">
+					<div className="mx-auto max-w-[680px] py-8">
+						<h1 className="text-[26px] font-bold leading-[1.4] sm:text-[32px]">
+							{article.fm.title}
+						</h1>
+						<div className="mt-3 flex items-center text-sm text-foreground/60">
+							{article.fm.publishedAt && (
+								<span>
+									{article.fm.publishedAt} ・ {categoryLabel}
+								</span>
+							)}
+							<a
+								href={`/${locale === "ja" ? "en" : "ja"}/articles/${slug}`}
+								className="ml-auto text-accent underline"
+							>
+								{locale === "ja" ? "English で読む" : "日本語で読む"}
+							</a>
+						</div>
+						<div
+							className={`article-body article-body--${locale} mt-10`}
+							// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output
+							dangerouslySetInnerHTML={{ __html: article.html }}
+						/>
 					</div>
-					<div
-						className={`article-body article-body--${locale} mt-10`}
-						// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted markdown output
-						dangerouslySetInnerHTML={{ __html: article.html }}
-					/>
 				</div>
 			</PageWrapper>
 		</>
