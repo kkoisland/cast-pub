@@ -13,21 +13,6 @@
 	--article-text: #374151;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--background: #0f172a;
-		--foreground: #e2e8f0;
-		--secondary: #9ca3af;
-		--accent: #fb923c;
-		--border: #374151;
-		--separator: #374151;
-		--list-sep: #374151;
-		--hover-bg: #243044;
-		--btn-active-text: #1f2937;
-		--article-text: #b4bfcc;
-	}
-}
-
 [data-theme="dark"] {
 	--background: #0f172a;
 	--foreground: #e2e8f0;
@@ -105,6 +90,7 @@ body {
 	}
 }
 
-.article-body--en p {
+.article-body--en p,
+.article-body--en li {
 	line-height: 1.7;
 }
