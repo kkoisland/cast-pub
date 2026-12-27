@@ -6,7 +6,7 @@ type Props = {
 
 const AboutLink = ({ lang }: Props) => (
 	<a
-		href={`/${lang}/articles/about`}
+		href={`/${lang}/articles/about/`}
 		className="text-sm text-foreground/60 hover:text-foreground"
 	>
 		About

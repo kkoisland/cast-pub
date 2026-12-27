@@ -1,5 +1,6 @@
 import { categories } from "../../../categories";
 import PageWrapper from "../../../components/PageWrapper";
+import { SITE_URL } from "../../../constants";
 import { getArticle, getPublishedSlugs } from "../../../lib/articles";
 import type { Locale } from "../../../types";
 
@@ -31,8 +32,20 @@ const ArticlePage = async ({ params: { lang, slug } }: Props) => {
 		<>
 			<head>
 				<title>{article.fm.title}</title>
-				<link rel="alternate" hrefLang="ja" href={`/ja/articles/${slug}`} />
-				<link rel="alternate" hrefLang="en" href={`/en/articles/${slug}`} />
+				<link
+					rel="canonical"
+					href={`${SITE_URL}/${locale}/articles/${slug}/`}
+				/>
+				<link
+					rel="alternate"
+					hrefLang="ja"
+					href={`${SITE_URL}/ja/articles/${slug}/`}
+				/>
+				<link
+					rel="alternate"
+					hrefLang="en"
+					href={`${SITE_URL}/en/articles/${slug}/`}
+				/>
 			</head>
 			<PageWrapper lang={locale}>
 				<div className="px-4">
@@ -47,7 +60,7 @@ const ArticlePage = async ({ params: { lang, slug } }: Props) => {
 								</span>
 							)}
 							<a
-								href={`/${locale === "ja" ? "en" : "ja"}/articles/${slug}`}
+								href={`/${locale === "ja" ? "en" : "ja"}/articles/${slug}/`}
 								className="ml-auto text-accent underline"
 							>
 								{locale === "ja" ? "English で読む" : "日本語で読む"}

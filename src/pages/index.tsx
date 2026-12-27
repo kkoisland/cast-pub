@@ -1,6 +1,7 @@
 import { categories } from "../categories";
 import CategoryFilter from "../components/CategoryFilter";
 import PageWrapper from "../components/PageWrapper";
+import { SITE_URL } from "../constants";
 import { getPublishedArticles } from "../lib/articles";
 
 export const getConfig = async () => ({ render: "static" as const });
@@ -16,8 +17,9 @@ const IndexPage = async () => {
 		<>
 			<head>
 				<title>Tech Tidbits | テック・タイドビッツ</title>
-				<link rel="alternate" hrefLang="ja" href="/" />
-				<link rel="alternate" hrefLang="en" href="/en/" />
+				<link rel="canonical" href={`${SITE_URL}/ja/`} />
+				<link rel="alternate" hrefLang="ja" href={`${SITE_URL}/ja/`} />
+				<link rel="alternate" hrefLang="en" href={`${SITE_URL}/en/`} />
 			</head>
 			<PageWrapper lang="ja">
 				<div className="px-4 py-8">

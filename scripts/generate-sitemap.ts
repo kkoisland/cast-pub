@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
+import { SITE_URL } from "../src/constants.ts";
 
-const SITE_URL = "https://blog.kkoisland.com";
 const contentDir = join(process.cwd(), "content");
 
 function getPublishedSlugs(): string[] {
@@ -18,14 +18,13 @@ function getPublishedSlugs(): string[] {
 
 const slugs = getPublishedSlugs();
 const urls: string[] = [
-	`${SITE_URL}/`,
 	`${SITE_URL}/ja/`,
 	`${SITE_URL}/en/`,
-	`${SITE_URL}/ja/articles/about`,
-	`${SITE_URL}/en/articles/about`,
+	`${SITE_URL}/ja/articles/about/`,
+	`${SITE_URL}/en/articles/about/`,
 	...slugs.flatMap((slug) => [
-		`${SITE_URL}/ja/articles/${slug}`,
-		`${SITE_URL}/en/articles/${slug}`,
+		`${SITE_URL}/ja/articles/${slug}/`,
+		`${SITE_URL}/en/articles/${slug}/`,
 	]),
 ];
 

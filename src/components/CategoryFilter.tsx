@@ -68,7 +68,7 @@ const CategoryFilter = ({ articles, categories, lang }: Props) => {
 						className="border-t border-[var(--list-sep)] py-[22px] first:border-t-0 first:pt-0"
 					>
 						<a
-							href={`/${lang}/articles/${article.slug}`}
+							href={`/${lang}/articles/${article.slug}/`}
 							className="-mx-2 block rounded px-2 hover:bg-[var(--hover-bg)] focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 						>
 							<span className="block text-lg font-bold">{article.title}</span>

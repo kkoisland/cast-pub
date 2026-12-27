@@ -1,6 +1,7 @@
 import { categories } from "../../categories";
 import CategoryFilter from "../../components/CategoryFilter";
 import PageWrapper from "../../components/PageWrapper";
+import { SITE_URL } from "../../constants";
 import { getPublishedArticlesLocalized } from "../../lib/articles";
 import type { Locale } from "../../types";
 
@@ -25,8 +26,9 @@ const LangIndexPage = async ({ params: { lang } }: Props) => {
 		<>
 			<head>
 				<title>Tech Tidbits | テック・タイドビッツ</title>
-				<link rel="alternate" hrefLang="ja" href="/ja/" />
-				<link rel="alternate" hrefLang="en" href="/en/" />
+				<link rel="canonical" href={`${SITE_URL}/${locale}/`} />
+				<link rel="alternate" hrefLang="ja" href={`${SITE_URL}/ja/`} />
+				<link rel="alternate" hrefLang="en" href={`${SITE_URL}/en/`} />
 			</head>
 			<PageWrapper lang={locale}>
 				<div className="px-4 py-8">

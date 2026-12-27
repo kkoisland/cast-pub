@@ -14,7 +14,7 @@ type Props = {
 };
 
 const RedirectPage = ({ params: { slug } }: Props) => (
-	<RedirectClient targetUrl={`/ja/articles/${slug}`} />
+	<RedirectClient targetUrl={`/ja/articles/${slug}/`} />
 );
 
 export default RedirectPage;

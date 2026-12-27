@@ -1,5 +1,7 @@
 import type { Locale } from "./types";
 
+export const SITE_URL = "https://blog.kkoisland.com";
+
 // Also update <title> in index.html when changing this
 export const SITE_NAME = "Tech Tidbits";
 
