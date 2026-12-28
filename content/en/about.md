@@ -13,3 +13,5 @@ My process is to take something I already know, or something I want to understan
 In the Japanese articles, company names and general loanwords (not product names) are written in katakana, with the English spelling in parentheses. For technical terms that originated outside Japan or represent new concepts, I also add the English term. These notes in parentheses appear as often as possible throughout each article, and for relatively new terms, I add a short explanation in each article even if the term was explained in an earlier one.
 
 Finally, AI translates the article into English. I ask it to put clarity before sounding native, and to choose simple words over difficult ones. The English version is also reviewed by a different AI, but I do not read it myself.
+
+To get updates by email, subscribe on Substack ([https://kkoisland.substack.com/](https://kkoisland.substack.com/)).
