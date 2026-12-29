@@ -15,3 +15,5 @@ In the Japanese articles, company names and general loanwords (not product names
 Finally, AI translates the article into English. I ask it to put clarity before sounding native, and to choose simple words over difficult ones. The English version is also reviewed by a different AI, but I do not read it myself.
 
 To get updates by email, subscribe on Substack ([https://kkoisland.substack.com/](https://kkoisland.substack.com/)).
+
+This blog uses Google Analytics to see how many people visit and which posts they read.

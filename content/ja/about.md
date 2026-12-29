@@ -15,3 +15,5 @@ published: false
 最後に、AIで英語に翻訳しています。ネイティブらしい表現よりわかりやすさを優先し、平易な語彙を選んでもらっています。英語版も別のAIにレビューしてもらっていますが、私自身は読み返していません。
 
 ブログの更新は、Substack(サブスタック)([https://kkoisland.substack.com/](https://kkoisland.substack.com/))に登録するとメールで受け取れます。
+
+アクセスの状況を知るために、Google Analytics(グーグル・アナリティクス)を使っています。
